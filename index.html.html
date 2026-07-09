@@ -1,0 +1,1538 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portafolio Digital | Emily Alarcon Mosquera</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display para títulos, Plus Jakarta Sans para cuerpo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome para Iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Playfair Display"', 'serif'],
+                    },
+                    colors: {
+                        pastel: {
+                            blue: '#E0F2FE',     // Azul pastel claro
+                            yellow: '#FEF9C3',   // Amarillo pastel claro
+                            pink: '#FCE7F3',     // Rosado pastel claro
+                            red: '#FEE2E2',      // Rojo pastel suave
+                            white: '#FAFAFA',    // Blanco suave cremoso
+                            dark: '#1E293B',     // Slate oscuro para textos legibles
+                        }
+                    },
+                    animation: {
+                        'float-slow': 'float 12s ease-in-out infinite',
+                        'float-medium': 'float 8s ease-in-out infinite',
+                        'spin-slow': 'spin 20s linear infinite',
+                        'pulse-gentle': 'pulseGentle 3s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px) scale(1)' },
+                            '50%': { transform: 'translateY(-20px) scale(1.05)' },
+                        },
+                        pulseGentle: {
+                            '0%, 100%': { opacity: 1, transform: 'scale(1)' },
+                            '50%': { opacity: 0.8, transform: 'scale(0.98)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Transición de diapositivas suave */
+        .slide-transition {
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.6s ease-in-out;
+        }
+        /* Custom scrollbar para estética delicada */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F1F5F9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #CBD5E1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94A3B8;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-tr from-[#FAF5FF] via-white to-[#F0FDFA] text-slate-800 font-sans min-h-screen overflow-x-hidden relative">
+
+    <div class="absolute inset-0 overflow-hidden pointer-events-none z-0">
+        <div class="absolute top-[10%] left-[5%] w-72 h-72 bg-pastel-blue/40 rounded-full blur-3xl animate-float-slow"></div>
+        <div class="absolute top-[60%] right-[5%] w-96 h-96 bg-pastel-pink/40 rounded-full blur-3xl animate-float-medium"></div>
+        <div class="absolute bottom-[10%] left-[20%] w-80 h-80 bg-pastel-yellow/30 rounded-full blur-3xl animate-float-slow" style="animation-delay: 2s;"></div>
+        <div class="absolute top-[30%] left-[45%] w-64 h-64 bg-pastel-red/20 rounded-full blur-2xl animate-float-medium" style="animation-delay: 4s;"></div>
+    </div>
+
+    <header class="relative z-30 w-full px-6 py-4 flex justify-between items-center border-b border-slate-100 backdrop-blur-md bg-white/40 sticky top-0 transition-all">
+        <div class="flex items-center gap-3">
+            <span class="w-10 h-10 rounded-full bg-gradient-to-tr from-rose-200 via-amber-100 to-sky-200 flex items-center justify-center text-slate-700 font-semibold shadow-inner">
+                EA
+            </span>
+            <div>
+                <h1 class="text-xs font-bold uppercase tracking-wider text-slate-500">Portafolio Artístico</h1>
+                <p id="nav-student-name" class="text-xs text-slate-400">Emily Alarcon Mosquera</p>
+            </div>
+        </div>
+        
+        <div class="flex items-center gap-2 sm:gap-3">
+            <!-- Botón de Silenciador General de Audio -->
+            <button onclick="stopAllMelodies()" id="globalMuteBtn" class="px-3 sm:px-4 py-2 rounded-full bg-slate-100 hover:bg-slate-200 text-xs font-semibold text-slate-600 border border-slate-200 shadow-sm flex items-center gap-2 transition" title="Silenciar reproducción actual">
+                <i class="fa-solid fa-volume-xmark text-rose-400" id="globalMuteIcon"></i>
+                <span class="hidden sm:inline">Silenciar</span>
+            </button>
+            
+            <!-- Botón de Editor Seguro -->
+            <button onclick="toggleEditorLogin()" id="editor-status-btn" class="px-3 py-2 rounded-full bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700 flex items-center gap-1.5 transition border border-slate-200 shadow-sm">
+                <i class="fa-solid fa-lock" id="editor-lock-icon"></i>
+                <span id="editor-status-text">Editar</span>
+            </button>
+
+            <a href="#galeria-seccion" class="px-3 sm:px-4 py-2 rounded-full bg-slate-900 text-white hover:bg-slate-800 text-xs font-semibold shadow-md transition">
+                Ver Obras
+            </a>
+        </div>
+    </header>
+
+    <main class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        
+        <section id="portada" class="min-h-[80vh] flex flex-col justify-center items-center text-center relative mb-16 px-4">
+            <div class="absolute -top-10 animate-spin-slow opacity-60">
+                <svg class="w-32 h-32 text-amber-200/50" viewBox="0 0 100 100" fill="currentColor">
+                    <path d="M50 15 L61 38 L85 42 L68 59 L72 83 L50 72 L28 83 L32 59 L15 42 L39 38 Z" />
+                </svg>
+            </div>
+            
+            <div class="backdrop-blur-xl bg-white/60 p-8 sm:p-12 md:p-16 rounded-3xl border border-white shadow-2xl shadow-slate-200/50 max-w-4xl w-full relative overflow-hidden transition-all hover:scale-[1.01]">
+                <!-- Esquinas estéticas de diseño pictórico -->
+                <div class="absolute top-0 left-0 w-8 h-8 border-t-2 border-l-2 border-rose-300 m-4 rounded-tl"></div>
+                <div class="absolute top-0 right-0 w-8 h-8 border-t-2 border-r-2 border-sky-300 m-4 rounded-tr"></div>
+                <div class="absolute bottom-0 left-0 w-8 h-8 border-b-2 border-l-2 border-amber-300 m-4 rounded-bl"></div>
+                <div class="absolute bottom-0 right-0 w-8 h-8 border-b-2 border-r-2 border-red-300 m-4 rounded-br"></div>
+                
+                <!-- Botón de editar título principal (Editor) -->
+                <div class="absolute top-6 right-6 hidden" id="edit-banner-btn-container">
+                    <button onclick="openTextEditorModal('welcomeTitle', 'Título Principal')" class="p-2 bg-rose-500 hover:bg-rose-600 text-white rounded-full text-xs shadow-md transition" title="Editar Título">
+                        <i class="fa-solid fa-pencil"></i>
+                    </button>
+                </div>
+
+                <!-- Título principal -->
+                <h1 class="text-5xl sm:text-6xl md:text-7xl font-serif font-extrabold tracking-tight mb-8">
+                    <span id="display-welcome-title" class="bg-gradient-to-r from-sky-400 via-rose-300 to-amber-400 bg-clip-text text-transparent">
+                        Portafolio Digital
+                    </span>
+                </h1>
+                
+                <div class="w-24 h-1 bg-gradient-to-r from-sky-300 via-rose-300 to-amber-300 mx-auto mb-8 rounded-full"></div>
+                
+                <!-- Datos estudiantiles con edición -->
+                <div class="relative group space-y-2 text-slate-600 bg-slate-50/80 p-5 rounded-2xl border border-slate-100 inline-block mx-auto shadow-inner pr-10">
+                    <div class="absolute right-3 top-1/2 -translate-y-1/2 hidden" id="edit-student-btn-container">
+                        <button onclick="openStudentEditorModal()" class="p-1.5 bg-sky-500 hover:bg-sky-600 text-white rounded-full text-[10px] shadow-sm transition" title="Editar datos personales">
+                            <i class="fa-solid fa-pencil"></i>
+                        </button>
+                    </div>
+
+                    <p class="text-xs sm:text-sm tracking-wide">
+                        <span class="text-slate-400 font-normal">Estudiante:</span> 
+                        <strong id="display-student-name" class="text-slate-800 font-semibold">Emily Alarcon Mosquera</strong>
+                    </p>
+                    <div class="h-px bg-slate-200/60 w-12 mx-auto my-1.5"></div>
+                    <p class="text-[11px] sm:text-xs tracking-widest text-slate-500 font-semibold uppercase">
+                        Curso: <span id="display-course-name">2 "A" BGU</span>
+                    </p>
+                </div>
+                
+                <div class="mt-12">
+                    <button onclick="scrollToGallery()" class="group px-8 py-4 rounded-full bg-slate-900 text-white font-bold text-sm tracking-wider hover:bg-slate-800 transition shadow-lg hover:shadow-xl flex items-center gap-3 mx-auto">
+                        Explorar Galería
+                        <i class="fa-solid fa-arrow-down group-hover:translate-y-1 transition-transform"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <section id="galeria-seccion" class="py-12 relative scroll-mt-20">
+            <div class="text-center max-w-3xl mx-auto mb-12 px-4 relative">
+                <span class="text-xs font-bold text-sky-400 uppercase tracking-widest bg-sky-50 px-3 py-1 rounded-full border border-sky-100">Colección</span>
+                
+                <!-- Botón de editar textos de bienvenida -->
+                <div class="absolute top-0 right-4 hidden" id="edit-welcome-texts-btn">
+                    <button onclick="openWelcomeTextsModal()" class="p-2 bg-rose-500 hover:bg-rose-600 text-white rounded-full text-xs shadow-md transition" title="Editar Mensajes de Bienvenida">
+                        <i class="fa-solid fa-pencil"></i>
+                    </button>
+                </div>
+
+                <!-- Textos personalizados de bienvenida -->
+                <h2 id="display-welcome-header" class="text-3xl sm:text-4xl font-serif font-bold mt-4 text-slate-800 leading-snug">
+                    ¡Bienvenidos a mi Galería Artística Digital!
+                </h2>
+                <p id="display-welcome-body" class="text-slate-600 text-sm sm:text-base mt-4 font-medium">
+                    Los invitamos a explorar un espacio lleno de creatividad e inspiración.
+                </p>
+                <p id="display-welcome-enjoy" class="text-rose-400 text-xs sm:text-sm font-semibold tracking-wider uppercase mt-2 animate-pulse-gentle">
+                    ¡Disfruten cada obra que vean!
+                </p>
+                
+                <!-- Botones de Control de Vista y Agregar Obra -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mt-8">
+                    <div class="inline-flex items-center gap-2 p-1.5 bg-slate-100/80 backdrop-blur-sm rounded-full border border-slate-200 shadow-inner">
+                        <button onclick="changeView('carousel')" id="viewBtn-carousel" class="px-4 py-2 rounded-full text-xs font-bold transition flex items-center gap-2 bg-white text-slate-800 shadow-sm">
+                            <i class="fa-solid fa-images"></i> Diapositivas
+                        </button>
+                        <button onclick="changeView('grid')" id="viewBtn-grid" class="px-4 py-2 rounded-full text-xs font-bold text-slate-500 hover:text-slate-800 transition flex items-center gap-2">
+                            <i class="fa-solid fa-grip"></i> Cuadrícula
+                        </button>
+                    </div>
+
+                    <!-- Botón de agregar nueva obra (Visible solo para editor) -->
+                    <button onclick="addNewArtwork()" id="add-artwork-top-btn" class="hidden px-5 py-3 rounded-full bg-emerald-500 hover:bg-emerald-600 text-white text-xs font-bold shadow-md hover:shadow-lg flex items-center gap-2 transition animate-bounce">
+                        <i class="fa-solid fa-plus-circle text-sm"></i> Agregar Nueva Obra
+                    </button>
+                </div>
+            </div>
+
+            <!-- VISTA 1: CARRUSEL INTERACTIVO DE DIAPOSITIVAS (Renderizado dinámico) -->
+            <div id="carousel-view" class="block relative max-w-4xl mx-auto px-4">
+                <div class="relative bg-white p-4 sm:p-6 rounded-[2rem] border border-slate-100 shadow-2xl shadow-slate-200/80 overflow-hidden">
+                    
+                    <div id="slides-container" class="relative overflow-hidden h-[460px] sm:h-[500px] md:h-[540px] rounded-2xl bg-slate-50">
+                        <!-- Aquí se inyectarán las diapositivas dinámicamente -->
+                    </div>
+
+                    <!-- Controles del carrusel -->
+                    <button onclick="prevSlide()" class="absolute left-6 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/95 text-slate-800 flex items-center justify-center shadow-lg hover:bg-slate-900 hover:text-white transition-all z-20 focus:outline-none">
+                        <i class="fa-solid fa-chevron-left"></i>
+                    </button>
+                    <button onclick="nextSlide()" class="absolute right-6 top-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-white/95 text-slate-800 flex items-center justify-center shadow-lg hover:bg-slate-900 hover:text-white transition-all z-20 focus:outline-none">
+                        <i class="fa-solid fa-chevron-right"></i>
+                    </button>
+                    
+                    <!-- Indicadores de puntos -->
+                    <div id="dots-container" class="flex justify-center gap-3 mt-6">
+                        <!-- Puntos dinámicos -->
+                    </div>
+                </div>
+            </div>
+
+            <div id="grid-view" class="hidden max-w-6xl mx-auto px-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8" id="grid-container">
+                    <!-- Aquí se inyectarán las tarjetas de obras dinámicamente -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Pie de página -->
+    <footer class="border-t border-slate-100 bg-white/60 backdrop-blur-md relative z-10 py-12 text-center text-slate-500 text-sm">
+        <div class="max-w-4xl mx-auto px-4 font-sans">
+            <h4 id="footer-student-name" class="font-serif font-bold text-lg text-slate-800 mb-2">Emily Alarcon Mosquera</h4>
+            <p id="footer-course-name" class="text-xs text-rose-400 font-semibold uppercase tracking-wider mb-6">Curso: 2 "A" BGU</p>
+            <div class="w-16 h-0.5 bg-gradient-to-r from-sky-300 via-rose-300 to-amber-300 mx-auto mb-6 rounded-full"></div>
+            
+            <button onclick="toggleEditorLogin()" class="mb-4 text-xs font-semibold hover:text-slate-800 flex items-center gap-1.5 mx-auto text-slate-400 transition">
+                <i class="fa-solid fa-gears text-slate-300"></i> <span id="footer-edit-link-text">Acceso Privado de Editor</span>
+            </button>
+
+            <p class="text-xs text-slate-400">&copy; 2026 Portafolio Artístico Digital Estudiantil. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <div id="lightbox" class="fixed inset-0 bg-slate-900/90 backdrop-blur-md z-50 flex items-center justify-center p-4 opacity-0 pointer-events-none transition-all duration-300">
+        <button onclick="closeLightbox()" class="absolute top-6 right-6 w-12 h-12 bg-white/10 hover:bg-white/20 text-white rounded-full flex items-center justify-center text-lg transition shadow-lg focus:outline-none" title="Cerrar">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+        <div class="max-w-4xl w-full bg-white rounded-3xl overflow-hidden shadow-2xl flex flex-col md:flex-row transform scale-95 transition-all duration-300" id="lightbox-card">
+            <!-- Imagen en grande -->
+            <div class="w-full md:w-3/5 h-[300px] md:h-[500px] bg-slate-100 flex items-center justify-center relative">
+                <img id="lightbox-img" src="" alt="Ampliada" class="w-full h-full object-cover">
+            </div>
+            <!-- Datos de la Obra -->
+            <div class="w-full md:w-2/5 p-8 flex flex-col justify-between bg-white overflow-y-auto max-h-[500px]">
+                <div>
+                    <span class="text-[10px] font-bold tracking-widest text-rose-500 uppercase bg-rose-50 px-2 py-1 rounded-full border border-rose-100">Vista de Detalle</span>
+                    <h4 id="lightbox-title" class="text-3xl font-serif font-bold text-slate-800 mt-4 mb-4 text-left"></h4>
+                    <div class="h-1 w-12 bg-rose-300 rounded-full mb-4"></div>
+                    <p id="lightbox-desc" class="text-slate-600 text-sm leading-relaxed mb-6 text-left"></p>
+
+                    <!-- SECCIÓN DE MELODÍA DEL INSTRUMENTO EN LIGHTBOX -->
+                    <div class="mt-4 pt-4 border-t border-slate-100 flex flex-col gap-2">
+                        <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-500 text-left">Melodía Relajante</label>
+                        <div class="flex gap-2">
+                            <button id="lightbox-play-btn" onclick="triggerLightboxMelody()" class="flex-grow px-4 py-2.5 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 shadow-md">
+                                <i class="fa-solid fa-play"></i> Escuchar Melodía
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-8 pt-6 border-t border-slate-100 flex justify-between items-center text-xs text-slate-400 font-sans">
+                    <div class="text-left">
+                        <p id="lightbox-student" class="font-semibold text-slate-600">Emily Alarcon Mosquera</p>
+                        <p id="lightbox-course">2 "A" BGU</p>
+                    </div>
+                    <button onclick="closeLightbox()" class="px-5 py-2 rounded-full bg-slate-900 text-white hover:bg-slate-800 text-xs font-bold transition shadow">
+                        Cerrar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL DE EDITOR GENERAL (Contraseña, Textos, Obras) -->
+    <div id="editor-modal" class="fixed inset-0 bg-slate-900/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 opacity-0 pointer-events-none transition-all duration-300">
+        <div class="max-w-lg w-full bg-white rounded-3xl p-6 sm:p-8 shadow-2xl transform scale-95 transition-all duration-300" id="editor-modal-card">
+            
+            <div class="flex justify-between items-center mb-6 pb-4 border-b border-slate-100">
+                <div class="flex items-center gap-2">
+                    <span class="w-8 h-8 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center text-sm">
+                        <i class="fa-solid fa-pen-to-square"></i>
+                    </span>
+                    <h3 id="editor-modal-title" class="text-lg font-bold text-slate-800">Modificar Elemento</h3>
+                </div>
+                <button onclick="closeEditorModal()" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 flex items-center justify-center transition">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div id="editor-modal-body" class="space-y-4 text-xs text-left overflow-y-auto max-h-[60vh] pr-2">
+                <!-- Se inyectará el formulario dinámicamente -->
+            </div>
+
+            <div class="mt-6 pt-4 border-t border-slate-100 flex justify-between items-center">
+                <!-- Botón de eliminar (dinámico, solo visible al editar obra) -->
+                <div id="modal-delete-btn-container"></div>
+                
+                <div class="flex gap-2">
+                    <button onclick="closeEditorModal()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold transition">
+                        Cancelar
+                    </button>
+                    <button onclick="saveEditorData()" class="px-5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold shadow-md transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-floppy-disk"></i> Guardar Cambios
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let audioCtx = null;
+        let activeMelodyInterval = null;
+        let activeOscillators = [];
+        let currentlyPlayingWorkId = null;
+
+        const instruments = {
+            piano: 'Piano Suave',
+            guitar: 'Guitarra',
+            violin: 'Violín',
+            musicbox: 'Caja de Música',
+            flute: 'Flauta',
+            none: 'Ninguno (Silencioso)'
+        };
+
+        function initAudio() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        // --- SINTETIZADORES ---
+
+        function playPianoNote(freq, time) {
+            const osc = audioCtx.createOscillator();
+            const gainNode = audioCtx.createGain();
+            const filter = audioCtx.createBiquadFilter();
+
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, time);
+
+            filter.type = 'lowpass';
+            filter.frequency.setValueAtTime(750, time);
+
+            osc.connect(filter);
+            filter.connect(gainNode);
+            gainNode.connect(audioCtx.destination);
+
+            gainNode.gain.setValueAtTime(0, time);
+            gainNode.gain.linearRampToValueAtTime(0.15, time + 0.03); 
+            gainNode.gain.exponentialRampToValueAtTime(0.001, time + 2.8); 
+
+            osc.start(time);
+            osc.stop(time + 3.0);
+            activeOscillators.push(osc);
+        }
+
+        function playGuitarNote(freq, time) {
+            const osc1 = audioCtx.createOscillator();
+            const osc2 = audioCtx.createOscillator();
+            const gainNode = audioCtx.createGain();
+            const filter = audioCtx.createBiquadFilter();
+
+            osc1.type = 'triangle';
+            osc1.frequency.setValueAtTime(freq, time);
+
+            osc2.type = 'sine';
+            osc2.frequency.setValueAtTime(freq * 2, time); // Armónico brillante
+
+            filter.type = 'bandpass';
+            filter.frequency.setValueAtTime(850, time);
+            filter.Q.setValueAtTime(1.2, time);
+
+            osc1.connect(filter);
+            osc2.connect(filter);
+            filter.connect(gainNode);
+            gainNode.connect(audioCtx.destination);
+
+            gainNode.gain.setValueAtTime(0, time);
+            gainNode.gain.linearRampToValueAtTime(0.18, time + 0.015);
+            gainNode.gain.exponentialRampToValueAtTime(0.001, time + 1.8);
+
+            osc1.start(time);
+            osc2.start(time);
+            osc1.stop(time + 2.0);
+            osc2.stop(time + 2.0);
+            activeOscillators.push(osc1, osc2);
+        }
+
+        function playViolinNote(freq, time) {
+            const osc = audioCtx.createOscillator();
+            const lfo = audioCtx.createOscillator();
+            const lfoGain = audioCtx.createGain();
+            const gainNode = audioCtx.createGain();
+            const filter = audioCtx.createBiquadFilter();
+
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(freq, time);
+
+            // Efecto de vibrato
+            lfo.frequency.setValueAtTime(6, time); // 6 vibraciones por segundo
+            lfoGain.gain.setValueAtTime(freq * 0.025, time); // Amplitud del vibrato
+            
+            lfo.connect(lfoGain);
+            lfoGain.connect(osc.frequency);
+
+            filter.type = 'lowpass';
+            filter.frequency.setValueAtTime(550, time);
+
+            osc.connect(filter);
+            filter.connect(gainNode);
+            gainNode.connect(audioCtx.destination);
+
+            gainNode.gain.setValueAtTime(0, time);
+            gainNode.gain.linearRampToValueAtTime(0.08, time + 0.4); // Ataque suave de arco
+            gainNode.gain.exponentialRampToValueAtTime(0.001, time + 3.0); 
+
+            lfo.start(time);
+            osc.start(time);
+            lfo.stop(time + 3.2);
+            osc.stop(time + 3.2);
+            activeOscillators.push(osc, lfo);
+        }
+
+        function playMusicBoxNote(freq, time) {
+            const osc = audioCtx.createOscillator();
+            const gainNode = audioCtx.createGain();
+            const filter = audioCtx.createBiquadFilter();
+
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, time);
+
+            filter.type = 'highpass';
+            filter.frequency.setValueAtTime(250, time);
+
+            osc.connect(filter);
+            filter.connect(gainNode);
+            gainNode.connect(audioCtx.destination);
+
+            gainNode.gain.setValueAtTime(0, time);
+            gainNode.gain.linearRampToValueAtTime(0.22, time + 0.006); 
+            gainNode.gain.exponentialRampToValueAtTime(0.001, time + 3.8); 
+
+            osc.start(time);
+            osc.stop(time + 4.0);
+            activeOscillators.push(osc);
+        }
+
+        function playFluteNote(freq, time) {
+            const osc = audioCtx.createOscillator();
+            const lfo = audioCtx.createOscillator();
+            const lfoGain = audioCtx.createGain();
+            const gainNode = audioCtx.createGain();
+            const filter = audioCtx.createBiquadFilter();
+
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, time);
+
+            // Sutil trémolo en frecuencia
+            lfo.frequency.setValueAtTime(5, time);
+            lfoGain.gain.setValueAtTime(freq * 0.015, time);
+            
+            lfo.connect(lfoGain);
+            lfoGain.connect(osc.frequency);
+
+            filter.type = 'lowpass';
+            filter.frequency.setValueAtTime(1400, time);
+
+            osc.connect(filter);
+            filter.connect(gainNode);
+            gainNode.connect(audioCtx.destination);
+
+            gainNode.gain.setValueAtTime(0, time);
+            gainNode.gain.linearRampToValueAtTime(0.12, time + 0.25); // Ataque de viento
+            gainNode.gain.exponentialRampToValueAtTime(0.001, time + 2.5);
+
+            lfo.start(time);
+            osc.start(time);
+            lfo.stop(time + 2.8);
+            osc.stop(time + 2.8);
+            activeOscillators.push(osc, lfo);
+        }
+
+        // --- SCHEDULER DE NOTAS GENERATIVAS ---
+
+        function playInstrumentNote(inst, freq, time) {
+            if (inst === 'piano') playPianoNote(freq, time);
+            else if (inst === 'guitar') playGuitarNote(freq, time);
+            else if (inst === 'violin') playViolinNote(freq, time);
+            else if (inst === 'musicbox') playMusicBoxNote(freq, time);
+            else if (inst === 'flute') playFluteNote(freq, time);
+        }
+
+        function toggleArtworkMelody(workId, instrument) {
+            initAudio();
+
+            if (currentlyPlayingWorkId === workId) {
+                stopAllMelodies();
+                return;
+            }
+
+            stopAllMelodies();
+            if (instrument === 'none' || !instrument) {
+                showTemporaryMessage("Esta obra no tiene asignada ninguna melodía.", "info");
+                return;
+            }
+
+            currentlyPlayingWorkId = workId;
+
+            // Selección de escalas pentatónicas personalizadas por timbre de instrumento
+            let scale;
+            if (instrument === 'musicbox') {
+                scale = [523.25, 587.33, 659.25, 783.99, 880.00, 1046.50, 1174.66]; // Rango alto
+            } else if (instrument === 'guitar') {
+                scale = [146.83, 164.81, 196.00, 220.00, 293.66, 329.63]; // Rango bajo
+            } else if (instrument === 'violin' || instrument === 'flute') {
+                scale = [329.63, 392.00, 440.00, 523.25, 587.33, 659.25, 783.99]; // Rango medio-alto
+            } else { // piano
+                scale = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25, 659.25]; // Rango estándar
+            }
+
+            // Reproducir nota inicial
+            playInstrumentNote(instrument, getRandomNoteFromScale(scale), audioCtx.currentTime);
+
+            activeMelodyInterval = setInterval(() => {
+                const now = audioCtx.currentTime;
+                playInstrumentNote(instrument, getRandomNoteFromScale(scale), now);
+                // 35% de chance de una nota armónica doble en cascada
+                if (Math.random() > 0.65) {
+                    playInstrumentNote(instrument, getRandomNoteFromScale(scale), now + 0.35);
+                }
+            }, 1400);
+
+            // Actualizar interfaz visual
+            updateAudioButtonsUI();
+        }
+
+        function stopAllMelodies() {
+            if (activeMelodyInterval) {
+                clearInterval(activeMelodyInterval);
+                activeMelodyInterval = null;
+            }
+            activeOscillators.forEach(osc => {
+                try {
+                    osc.stop();
+                } catch (e) {}
+            });
+            activeOscillators = [];
+            currentlyPlayingWorkId = null;
+            updateAudioButtonsUI();
+        }
+
+        function getRandomNoteFromScale(scale) {
+            return scale[Math.floor(Math.random() * scale.length)];
+        }
+
+        function updateAudioButtonsUI() {
+            // Actualizar botones de las diapositivas
+            document.querySelectorAll('.melody-slide-btn').forEach(btn => {
+                const workId = parseInt(btn.getAttribute('data-work-id'), 10);
+                const inst = btn.getAttribute('data-instrument');
+                
+                if (inst === 'none') {
+                    btn.innerHTML = '<i class="fa-solid fa-volume-mute"></i> Sin Melodía';
+                    return;
+                }
+
+                if (currentlyPlayingWorkId === workId) {
+                    btn.innerHTML = `<i class="fa-solid fa-square animate-pulse text-rose-500"></i> Detener Melodía (${instruments[inst]})`;
+                } else {
+                    btn.innerHTML = `<i class="fa-solid fa-music"></i> Escuchar Melodía (${instruments[inst]})`;
+                }
+            });
+
+            // Actualizar botón de silenciador en cabecera
+            const muteBtn = document.getElementById('globalMuteBtn');
+            const muteIcon = document.getElementById('globalMuteIcon');
+            if (currentlyPlayingWorkId !== null) {
+                muteIcon.className = "fa-solid fa-volume-high text-emerald-400 animate-bounce";
+                muteBtn.classList.add('bg-emerald-50', 'border-emerald-200');
+            } else {
+                muteIcon.className = "fa-solid fa-volume-xmark text-rose-400";
+                muteBtn.classList.remove('bg-emerald-50', 'border-emerald-200');
+            }
+
+            // Actualizar botón en el lightbox si está abierto
+            const lightboxPlayBtn = document.getElementById('lightbox-play-btn');
+            if (lightboxPlayBtn) {
+                const lbWorkId = parseInt(lightboxPlayBtn.getAttribute('data-work-id'), 10);
+                const lbInst = lightboxPlayBtn.getAttribute('data-instrument');
+                
+                if (lbInst === 'none') {
+                    lightboxPlayBtn.innerHTML = '<i class="fa-solid fa-volume-mute"></i> Sin Melodía';
+                    lightboxPlayBtn.disabled = true;
+                    lightboxPlayBtn.className = "flex-grow px-4 py-2.5 bg-slate-100 text-slate-400 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 cursor-not-allowed";
+                } else {
+                    lightboxPlayBtn.disabled = false;
+                    lightboxPlayBtn.className = "flex-grow px-4 py-2.5 bg-slate-900 hover:bg-slate-800 text-white rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 shadow-md";
+                    if (currentlyPlayingWorkId === lbWorkId) {
+                        lightboxPlayBtn.innerHTML = `<i class="fa-solid fa-square text-rose-500"></i> Detener Melodía (${instruments[lbInst]})`;
+                    } else {
+                        lightboxPlayBtn.innerHTML = `<i class="fa-solid fa-play"></i> Escuchar Melodía (${instruments[lbInst]})`;
+                    }
+                }
+            }
+        }
+
+        function triggerLightboxMelody() {
+            const lightboxPlayBtn = document.getElementById('lightbox-play-btn');
+            const workId = parseInt(lightboxPlayBtn.getAttribute('data-work-id'), 10);
+            const inst = lightboxPlayBtn.getAttribute('data-instrument');
+            toggleArtworkMelody(workId, inst);
+        }
+    </script>
+
+    <script>
+        let editorPassword = "emily";
+        let isEditorLoggedIn = false;
+
+        // Obras por defecto con instrumentos musicales únicos
+        const defaultPortfolioData = {
+            studentName: "Emily Alarcon Mosquera",
+            courseName: "2 \"A\" BGU",
+            welcomeTitle: "Portafolio Digital",
+            welcomeHeader: "¡Bienvenidos a mi Galería Artística Digital!",
+            welcomeBody: "Los invitamos a explorar un espacio lleno de creatividad e inspiración.",
+            welcomeEnjoy: "¡Disfruten cada obra que vean!",
+            works: [
+                {
+                    id: 100,
+                    title: "Armonía Silenciosa",
+                    desc: "Una exploración de trazos fluidos que fusionan el azul del cielo con el rosa del amanecer, evocando tranquilidad y el fluir continuo del tiempo. Esta pieza invita al espectador a encontrar orden en medio del caos abstracto.",
+                    img: "https://images.unsplash.com/photo-1541701494587-cb58502866ab?auto=format&fit=crop&w=800&q=80",
+                    tags: ["Azul Suave", "Rosa Sutil"],
+                    bg: "bg-pastel-blue",
+                    textColor: "text-sky-700",
+                    btnBg: "bg-sky-100 hover:bg-sky-200 text-sky-800",
+                    instrument: "violin"
+                },
+                {
+                    id: 101,
+                    title: "Atardecer en Ópalo",
+                    desc: "Composición abstracta inspirada en los últimos destellos de luz solar. Capas de amarillo cálido y rosa pálido crean una atmósfera de paz y calidez espiritual. Representa la transición del día activo a la noche reflexiva.",
+                    img: "https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?auto=format&fit=crop&w=800&q=80",
+                    tags: ["Amarillo Cálido", "Rosa Pastel"],
+                    bg: "bg-pastel-yellow",
+                    textColor: "text-amber-700",
+                    btnBg: "bg-amber-100 hover:bg-amber-200 text-amber-800",
+                    instrument: "guitar"
+                },
+                {
+                    id: 102,
+                    title: "Geometría del Alma",
+                    desc: "Líneas delicadas e intersecciones orgánicas en tonos neutros y rojos suaves, que simbolizan la conexión entre el orden lógico de la mente y la libertad salvaje de la expresión artística natural.",
+                    img: "https://images.unsplash.com/photo-1554188248-986adac73be4?auto=format&fit=crop&w=800&q=80",
+                    tags: ["Rojo Suave", "Blanco Puro"],
+                    bg: "bg-pastel-red",
+                    textColor: "text-red-700",
+                    btnBg: "bg-rose-100 hover:bg-rose-200 text-rose-800",
+                    instrument: "piano"
+                },
+                {
+                    id: 103,
+                    title: "Reflejos de Cristal",
+                    desc: "Una representación minimalista del juego de luces sobre el agua. El predominio del blanco puro y azul cielo evoca pureza, asombro y una sincera claridad de pensamiento libre de distracciones.",
+                    img: "https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?auto=format&fit=crop&w=800&q=80",
+                    tags: ["Blanco", "Azul Hielo"],
+                    bg: "bg-slate-100",
+                    textColor: "text-slate-700",
+                    btnBg: "bg-slate-100 hover:bg-slate-200 text-slate-800",
+                    instrument: "flute"
+                },
+                {
+                    id: 104,
+                    title: "Sinfonía Floral",
+                    desc: "Formas orgánicas que rinden un homenaje abstracto a la naturaleza silvestre. Los tonos rosados, amarillos y rojos suaves bailan armónicamente en un lienzo digital cargado de serenidad primaveral.",
+                    img: "https://images.unsplash.com/photo-1501472312651-726afd116ff1?auto=format&fit=crop&w=800&q=80",
+                    tags: ["Rosado Orquídea", "Amarillo Luz"],
+                    bg: "bg-pastel-pink",
+                    textColor: "text-pink-700",
+                    btnBg: "bg-pink-100 hover:bg-pink-200 text-pink-800",
+                    instrument: "musicbox"
+                }
+            ]
+        };
+
+        let currentPortfolioData = {};
+
+        function initData() {
+            const savedData = localStorage.getItem("emily_portfolio_data");
+            const savedPassword = localStorage.getItem("emily_portfolio_password");
+            
+            if (savedPassword) {
+                editorPassword = savedPassword;
+            }
+
+            if (savedData) {
+                try {
+                    currentPortfolioData = JSON.parse(savedData);
+                } catch(e) {
+                    currentPortfolioData = { ...defaultPortfolioData };
+                }
+            } else {
+                currentPortfolioData = { ...defaultPortfolioData };
+            }
+
+            renderPortfolio();
+        }
+
+        function saveToStorage() {
+            localStorage.setItem("emily_portfolio_data", JSON.stringify(currentPortfolioData));
+        }
+
+        function renderPortfolio() {
+            // Datos del autor
+            document.getElementById('nav-student-name').textContent = currentPortfolioData.studentName;
+            document.getElementById('display-student-name').textContent = currentPortfolioData.studentName;
+            document.getElementById('display-course-name').textContent = currentPortfolioData.courseName;
+            document.getElementById('footer-student-name').textContent = currentPortfolioData.studentName;
+            document.getElementById('footer-course-name').textContent = `Curso: ${currentPortfolioData.courseName}`;
+            document.getElementById('lightbox-student').textContent = currentPortfolioData.studentName;
+            document.getElementById('lightbox-course').textContent = currentPortfolioData.courseName;
+
+            // Textos de Bienvenida
+            document.getElementById('display-welcome-title').textContent = currentPortfolioData.welcomeTitle;
+            document.getElementById('display-welcome-header').textContent = currentPortfolioData.welcomeHeader;
+            document.getElementById('display-welcome-body').textContent = currentPortfolioData.welcomeBody;
+            document.getElementById('display-welcome-enjoy').textContent = currentPortfolioData.welcomeEnjoy;
+
+            // RENDERIZAR CARRUSEL
+            const slidesContainer = document.getElementById('slides-container');
+            const dotsContainer = document.getElementById('dots-container');
+            slidesContainer.innerHTML = '';
+            dotsContainer.innerHTML = '';
+
+            if (currentPortfolioData.works.length === 0) {
+                slidesContainer.innerHTML = `
+                    <div class="absolute inset-0 flex flex-col items-center justify-center p-8 bg-slate-50 text-slate-400">
+                        <i class="fa-solid fa-folder-open text-4xl mb-3"></i>
+                        <p class="text-sm">No hay obras de arte agregadas. Activa el modo "Editar" para añadir tu primera obra.</p>
+                    </div>
+                `;
+            } else {
+                currentPortfolioData.works.forEach((work, index) => {
+                    const isActive = index === currentSlide;
+                    
+                    const slideDiv = document.createElement('div');
+                    slideDiv.className = `slide absolute inset-0 ${isActive ? 'opacity-100 active-slide' : 'opacity-0 pointer-events-none'} transition-all duration-700 ease-in-out flex flex-col md:flex-row`;
+                    slideDiv.id = `slide-${index}`;
+                    
+                    let tagChipsHtml = '';
+                    if (work.tags) {
+                        work.tags.forEach(tag => {
+                            tagChipsHtml += `<span class="px-2 py-0.5 ${work.bg || 'bg-slate-100'} text-[10px] font-semibold rounded-full ${work.textColor || 'text-slate-700'}">${tag}</span>`;
+                        });
+                    }
+
+                    const activeInst = work.instrument || 'piano';
+
+                    slideDiv.innerHTML = `
+                        <div class="relative w-full md:w-1/2 h-1/2 md:h-full ${work.bg || 'bg-slate-100'} flex items-center justify-center p-4">
+                            <img src="${work.img}" 
+                                 alt="${work.title}" 
+                                 class="w-full h-full object-cover rounded-xl shadow-md pointer-events-none"
+                                 onerror="this.src='https://placehold.co/800x800/E0F2FE/1E293B?text=${encodeURIComponent(work.title)}'">
+                            <span class="absolute top-4 left-4 bg-white/80 backdrop-blur-sm text-xs font-bold text-slate-700 px-3 py-1 rounded-full border border-slate-200 shadow-sm">Obra ${index + 1}</span>
+                            
+                            <div class="absolute top-4 right-4 hidden edit-work-controls">
+                                <button onclick="openWorkEditorModal(${index})" class="p-2 bg-rose-500 hover:bg-rose-600 text-white rounded-full text-xs shadow-md transition" title="Editar Obra">
+                                    <i class="fa-solid fa-pencil"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="w-full md:w-1/2 h-1/2 md:h-full p-6 sm:p-8 flex flex-col justify-between bg-gradient-to-br from-white to-sky-50/30 overflow-y-auto">
+                            <div class="text-left">
+                                <h3 class="text-2xl sm:text-3xl font-serif font-bold text-slate-800 mb-2">${work.title}</h3>
+                                <div class="h-1 w-10 ${work.bg || 'bg-slate-200'} rounded-full mb-4"></div>
+                                <p class="text-slate-600 text-xs sm:text-sm leading-relaxed mb-4">${work.desc}</p>
+                                <div class="flex gap-2 flex-wrap mb-4">
+                                    ${tagChipsHtml}
+                                </div>
+                            </div>
+                            <!-- Botón de Melodía Interactiva de Obra -->
+                            <button onclick="toggleArtworkMelody(${work.id}, '${activeInst}')" 
+                                    data-work-id="${work.id}"
+                                    data-instrument="${activeInst}"
+                                    class="melody-slide-btn w-full py-2.5 ${work.btnBg || 'bg-slate-100 hover:bg-slate-200 text-slate-800'} text-xs font-bold rounded-xl flex items-center justify-center gap-2 transition">
+                                <i class="fa-solid fa-music"></i> Escuchar Melodía (${instruments[activeInst]})
+                            </button>
+                        </div>
+                    `;
+                    slidesContainer.appendChild(slideDiv);
+
+                    const dotBtn = document.createElement('button');
+                    dotBtn.className = `dot w-3 h-3 rounded-full ${isActive ? 'bg-slate-900 w-6' : 'bg-slate-300'} transition-all`;
+                    dotBtn.onclick = () => goToSlide(index);
+                    dotBtn.setAttribute('aria-label', `Slide ${index + 1}`);
+                    dotsContainer.appendChild(dotBtn);
+                });
+            }
+
+            // RENDERIZAR CUADRÍCULA (GRID)
+            const gridContainer = document.getElementById('grid-container');
+            gridContainer.innerHTML = '';
+
+            currentPortfolioData.works.forEach((work, index) => {
+                let tagChipsHtml = '';
+                if (work.tags) {
+                    work.tags.forEach(tag => {
+                        tagChipsHtml += `<span class="px-2 py-0.5 ${work.bg || 'bg-slate-100'} text-[10px] font-semibold rounded-full ${work.textColor || 'text-slate-700'}">${tag}</span>`;
+                    });
+                }
+
+                const gridItem = document.createElement('div');
+                gridItem.className = "group cursor-pointer bg-white rounded-3xl p-4 border border-slate-100 shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 relative";
+                
+                const activeInst = work.instrument || 'piano';
+
+                gridItem.innerHTML = `
+                    <div class="absolute top-6 right-6 hidden edit-work-controls z-30">
+                        <button onclick="event.stopPropagation(); openWorkEditorModal(${index})" class="p-2 bg-rose-500 hover:bg-rose-600 text-white rounded-full text-xs shadow-md transition" title="Editar Obra">
+                            <i class="fa-solid fa-pencil"></i>
+                        </button>
+                    </div>
+
+                    <div onclick="openLightbox(${work.id}, '${work.img}', '${work.title.replace(/'/g, "\\'")}', '${work.desc.replace(/'/g, "\\'")}', '${activeInst}')" class="aspect-square w-full overflow-hidden rounded-2xl ${work.bg || 'bg-slate-100'} mb-4 relative">
+                        <img src="${work.img}" 
+                             alt="${work.title}" 
+                             class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                             onerror="this.src='https://placehold.co/800x800/E0F2FE/1E293B?text=${encodeURIComponent(work.title)}'">
+                        <div class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-all">
+                            <span class="bg-white/90 backdrop-blur px-4 py-2 rounded-full text-xs font-bold text-slate-800 flex items-center gap-1">
+                                <i class="fa-solid fa-magnifying-glass-plus"></i> Ampliar
+                            </span>
+                        </div>
+                    </div>
+                    <div class="text-left">
+                        <div class="flex justify-between items-start">
+                            <h3 class="text-lg font-serif font-bold text-slate-800">${work.title}</h3>
+                            <span class="text-[10px] text-slate-400 font-semibold bg-slate-50 px-2 py-0.5 rounded-md border border-slate-100">
+                                <i class="fa-solid fa-music text-[9px] text-rose-400"></i> ${instruments[activeInst]}
+                            </span>
+                        </div>
+                        <p class="text-slate-500 text-xs mt-1 line-clamp-2">${work.desc}</p>
+                        <div class="mt-4 flex gap-1.5 flex-wrap">
+                            ${tagChipsHtml}
+                        </div>
+                    </div>
+                `;
+                gridContainer.appendChild(gridItem);
+            });
+
+            // Card de agregar obra para administradores en la vista Grid
+            if (isEditorLoggedIn) {
+                const addCard = document.createElement('div');
+                addCard.onclick = addNewArtwork;
+                addCard.className = "cursor-pointer border-4 border-dashed border-slate-200 hover:border-emerald-300 rounded-3xl p-8 flex flex-col items-center justify-center text-center min-h-[300px] hover:bg-emerald-50/20 transition-all duration-300 group";
+                addCard.innerHTML = `
+                    <div class="w-16 h-16 rounded-full bg-slate-50 border border-slate-200 group-hover:bg-emerald-100 group-hover:border-emerald-300 flex items-center justify-center text-slate-400 group-hover:text-emerald-600 transition mb-4 shadow-sm">
+                        <i class="fa-solid fa-plus text-2xl"></i>
+                    </div>
+                    <h3 class="text-md font-bold text-slate-500 group-hover:text-emerald-700 transition">Agregar Nueva Obra</h3>
+                    <p class="text-xs text-slate-400 mt-1">Inserta una nueva pintura en el portafolio</p>
+                `;
+                gridContainer.appendChild(addCard);
+            }
+
+            // Visibilidad de controles
+            toggleEditButtonsVisibility();
+            updateAudioButtonsUI();
+        }
+    </script>
+
+    <script>
+        let currentSlide = 0;
+
+        function updateSlidePosition() {
+            const slides = document.querySelectorAll('.slide');
+            const dots = document.querySelectorAll('.dot');
+            if (slides.length === 0) return;
+
+            slides.forEach((slide, index) => {
+                if (index === currentSlide) {
+                    slide.classList.remove('opacity-0', 'pointer-events-none');
+                    slide.classList.add('opacity-100', 'active-slide');
+                } else {
+                    slide.classList.add('opacity-0', 'pointer-events-none');
+                    slide.classList.remove('opacity-100', 'active-slide');
+                }
+            });
+
+            dots.forEach((dot, index) => {
+                if (index === currentSlide) {
+                    dot.classList.remove('bg-slate-300');
+                    dot.classList.add('bg-slate-900', 'w-6');
+                } else {
+                    dot.classList.add('bg-slate-300');
+                    dot.classList.remove('bg-slate-900', 'w-6');
+                }
+            });
+        }
+
+        function nextSlide() {
+            const slides = document.querySelectorAll('.slide');
+            if (slides.length === 0) return;
+            currentSlide = (currentSlide + 1) % slides.length;
+            updateSlidePosition();
+            stopAllMelodies();
+        }
+
+        function prevSlide() {
+            const slides = document.querySelectorAll('.slide');
+            if (slides.length === 0) return;
+            currentSlide = (currentSlide - 1 + slides.length) % slides.length;
+            updateSlidePosition();
+            stopAllMelodies();
+        }
+
+        function goToSlide(index) {
+            currentSlide = index;
+            updateSlidePosition();
+            stopAllMelodies();
+        }
+
+        function scrollToGallery() {
+            const gallerySection = document.getElementById('galeria-seccion');
+            gallerySection.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function changeView(view) {
+            const carouselView = document.getElementById('carousel-view');
+            const gridView = document.getElementById('grid-view');
+            const btnCarousel = document.getElementById('viewBtn-carousel');
+            const btnGrid = document.getElementById('viewBtn-grid');
+
+            if (view === 'carousel') {
+                carouselView.classList.remove('hidden');
+                gridView.classList.add('hidden');
+                btnCarousel.className = "px-4 py-2 rounded-full text-xs font-bold transition flex items-center gap-2 bg-white text-slate-800 shadow-sm";
+                btnGrid.className = "px-4 py-2 rounded-full text-xs font-bold text-slate-500 hover:text-slate-800 transition flex items-center gap-2";
+            } else {
+                carouselView.classList.add('hidden');
+                gridView.classList.remove('hidden');
+                btnGrid.className = "px-4 py-2 rounded-full text-xs font-bold transition flex items-center gap-2 bg-white text-slate-800 shadow-sm";
+                btnCarousel.className = "px-4 py-2 rounded-full text-xs font-bold text-slate-500 hover:text-slate-800 transition flex items-center gap-2";
+            }
+        }
+
+        document.addEventListener('keydown', function(event) {
+            if (document.getElementById('carousel-view').classList.contains('hidden')) return;
+            if (event.key === 'ArrowRight') {
+                nextSlide();
+            } else if (event.key === 'ArrowLeft') {
+                prevSlide();
+            }
+        });
+
+        // Soporte táctil
+        let touchstartX = 0;
+        let touchendX = 0;
+        const carouselElement = document.getElementById('carousel-view');
+        
+        carouselElement.addEventListener('touchstart', e => {
+            touchstartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+        
+        carouselElement.addEventListener('touchend', e => {
+            touchendX = e.changedTouches[0].screenX;
+            handleGesture();
+        }, { passive: true });
+        
+        function handleGesture() {
+            if (touchendX < touchstartX - 50) nextSlide();
+            if (touchendX > touchstartX + 50) prevSlide();
+        }
+    </script>
+
+    <script>
+        function handleImageFile(file, callback) {
+            if (!file || !file.type.startsWith('image/')) {
+                showTemporaryMessage("Por favor, selecciona o pega un archivo de imagen válido.", "error");
+                return;
+            }
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    const maxDim = 800; // Compresión inteligente para resguardar almacenamiento local
+                    let width = img.width;
+                    let height = img.height;
+
+                    if (width > maxDim || height > maxDim) {
+                        if (width > height) {
+                            height = Math.round((height * maxDim) / width);
+                            width = maxDim;
+                        } else {
+                            width = Math.round((width * maxDim) / height);
+                            height = maxDim;
+                        }
+                    }
+
+                    const canvas = document.createElement('canvas');
+                    canvas.width = width;
+                    canvas.height = height;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, width, height);
+
+                    const compressedBase64 = canvas.toDataURL('image/jpeg', 0.85);
+                    callback(compressedBase64);
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // Listener global de pegado
+        document.addEventListener('paste', function(e) {
+            if (activeEditType !== 'work') return;
+
+            const items = (e.clipboardData || e.originalEvent.clipboardData).items;
+            for (let i = 0; i < items.length; i++) {
+                if (items[i].type.indexOf('image') !== -1) {
+                    const file = items[i].getAsFile();
+                    showTemporaryMessage("Procesando imagen pegada...", "info");
+                    handleImageFile(file, function(base64) {
+                        const urlInput = document.getElementById('edit-work-img');
+                        const preview = document.getElementById('edit-work-preview-img');
+                        if (urlInput && preview) {
+                            urlInput.value = base64;
+                            preview.src = base64;
+                            preview.classList.remove('hidden');
+                            showTemporaryMessage("¡Imagen pegada correctamente!", "success");
+                        }
+                    });
+                }
+            }
+        });
+
+        function toggleEditButtonsVisibility() {
+            const bannerBtn = document.getElementById('edit-banner-btn-container');
+            const studentBtn = document.getElementById('edit-student-btn-container');
+            const welcomeTextsBtn = document.getElementById('edit-welcome-texts-btn');
+            const addTopBtn = document.getElementById('add-artwork-top-btn');
+            const workControls = document.querySelectorAll('.edit-work-controls');
+            const editorStatusBtn = document.getElementById('editor-status-btn');
+            const editorLockIcon = document.getElementById('editor-lock-icon');
+            const editorStatusText = document.getElementById('editor-status-text');
+            const footerEditLinkText = document.getElementById('footer-edit-link-text');
+
+            if (isEditorLoggedIn) {
+                bannerBtn.classList.remove('hidden');
+                studentBtn.classList.remove('hidden');
+                welcomeTextsBtn.classList.remove('hidden');
+                addTopBtn.classList.remove('hidden');
+                workControls.forEach(ctrl => ctrl.classList.remove('hidden'));
+                
+                editorStatusBtn.className = "px-3 py-2 rounded-full bg-rose-500 hover:bg-rose-600 text-xs font-bold text-white flex items-center gap-1.5 transition shadow-md animate-pulse";
+                editorLockIcon.className = "fa-solid fa-lock-open";
+                editorStatusText.textContent = "Editor Activo";
+                footerEditLinkText.textContent = "Salir de Modo Editor";
+            } else {
+                bannerBtn.classList.add('hidden');
+                studentBtn.classList.add('hidden');
+                welcomeTextsBtn.classList.add('hidden');
+                addTopBtn.classList.add('hidden');
+                workControls.forEach(ctrl => ctrl.classList.add('hidden'));
+
+                editorStatusBtn.className = "px-3 py-2 rounded-full bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700 flex items-center gap-1.5 transition border border-slate-200 shadow-sm";
+                editorLockIcon.className = "fa-solid fa-lock";
+                editorStatusText.textContent = "Editar";
+                footerEditLinkText.textContent = "Acceso Privado de Editor";
+            }
+        }
+
+        function toggleEditorLogin() {
+            if (isEditorLoggedIn) {
+                isEditorLoggedIn = false;
+                toggleEditButtonsVisibility();
+                renderPortfolio();
+                showTemporaryMessage("Sesión de editor cerrada de manera segura.", "info");
+            } else {
+                const enteredPassword = prompt("Ingrese la contraseña de editor para realizar cambios (Clave por defecto: emily):");
+                if (enteredPassword === null) return;
+
+                if (enteredPassword === editorPassword) {
+                    isEditorLoggedIn = true;
+                    toggleEditButtonsVisibility();
+                    renderPortfolio();
+                    showTemporaryMessage("¡Acceso concedido! Ahora puedes editar todos los elementos con los íconos de lápiz ✏️.", "success");
+                } else {
+                    showTemporaryMessage("Contraseña incorrecta. El portafolio permanece protegido.", "error");
+                }
+            }
+        }
+
+        function showTemporaryMessage(message, type = "success") {
+            const toast = document.createElement('div');
+            let bgClass = "bg-emerald-500";
+            if (type === "error") bgClass = "bg-rose-500";
+            if (type === "info") bgClass = "bg-slate-800";
+
+            toast.className = `fixed top-24 left-1/2 -translate-x-1/2 ${bgClass} text-white font-semibold text-xs px-6 py-3 rounded-2xl shadow-xl z-50 transition-all duration-300 transform translate-y-2 opacity-0`;
+            toast.textContent = message;
+            document.body.appendChild(toast);
+
+            setTimeout(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            }, 50);
+
+            setTimeout(() => {
+                toast.classList.add('translate-y-2', 'opacity-0');
+                setTimeout(() => toast.remove(), 300);
+            }, 4000);
+        }
+    </script>
+
+    <script>
+        let activeEditType = ''; 
+        let activeWorkIndex = null;
+
+        function openEditorModal(title, bodyHtml) {
+            document.getElementById('editor-modal-title').textContent = title;
+            document.getElementById('editor-modal-body').innerHTML = bodyHtml;
+
+            // Resetear contenedores de eliminación
+            document.getElementById('modal-delete-btn-container').innerHTML = '';
+
+            const modal = document.getElementById('editor-modal');
+            const card = document.getElementById('editor-modal-card');
+
+            modal.classList.remove('opacity-0', 'pointer-events-none');
+            setTimeout(() => {
+                card.classList.remove('scale-95');
+                card.classList.add('scale-100');
+            }, 50);
+        }
+
+        function closeEditorModal() {
+            const modal = document.getElementById('editor-modal');
+            const card = document.getElementById('editor-modal-card');
+
+            card.classList.remove('scale-100');
+            card.classList.add('scale-95');
+            setTimeout(() => {
+                modal.classList.add('opacity-0', 'pointer-events-none');
+            }, 150);
+        }
+
+        function openStudentEditorModal() {
+            activeEditType = 'student';
+            const html = `
+                <div class="space-y-3">
+                    <div>
+                        <label class="block font-semibold text-slate-700 mb-1">Nombre Completo del Estudiante</label>
+                        <input type="text" id="edit-student-input" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-rose-200" value="${currentPortfolioData.studentName}">
+                    </div>
+                    <div>
+                        <label class="block font-semibold text-slate-700 mb-1">Curso / Año Escolar</label>
+                        <input type="text" id="edit-course-input" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-rose-200" value="${currentPortfolioData.courseName}">
+                    </div>
+                </div>
+            `;
+            openEditorModal("Editar Datos Estudiantiles", html);
+        }
+
+        function openTextEditorModal(property, label) {
+            activeEditType = 'welcomeTitle';
+            const html = `
+                <div>
+                    <label class="block font-semibold text-slate-700 mb-1">${label}</label>
+                    <input type="text" id="edit-title-input" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-rose-200" value="${currentPortfolioData.welcomeTitle}">
+                </div>
+            `;
+            openEditorModal("Editar Título de Portada", html);
+        }
+
+        function openWelcomeTextsModal() {
+            activeEditType = 'welcomeTexts';
+            const html = `
+                <div class="space-y-3">
+                    <div>
+                        <label class="block font-semibold text-slate-700 mb-1">Título de Bienvenida</label>
+                        <input type="text" id="edit-welcome-h-input" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-rose-200" value="${currentPortfolioData.welcomeHeader}">
+                    </div>
+                    <div>
+                        <label class="block font-semibold text-slate-700 mb-1">Mensaje de Bienvenida</label>
+                        <textarea id="edit-welcome-b-input" rows="3" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-rose-200">${currentPortfolioData.welcomeBody}</textarea>
+                    </div>
+                    <div>
+                        <label class="block font-semibold text-slate-700 mb-1">Mensaje Corto Invitación</label>
+                        <input type="text" id="edit-welcome-e-input" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-rose-200" value="${currentPortfolioData.welcomeEnjoy}">
+                    </div>
+                </div>
+            `;
+            openEditorModal("Editar Textos de Bienvenida", html);
+        }
+
+        function openWorkEditorModal(index) {
+            activeEditType = 'work';
+            activeWorkIndex = index;
+            const work = currentPortfolioData.works[index];
+            
+            // Selector del instrumento actual de la obra
+            let instrumentSelectOptions = '';
+            for (const [key, label] of Object.entries(instruments)) {
+                const isSelected = work.instrument === key ? 'selected' : '';
+                instrumentSelectOptions += `<option value="${key}" ${isSelected}>${label}</option>`;
+            }
+
+            const html = `
+                <div class="space-y-3">
+                    <div>
+                        <label class="block font-semibold text-slate-700 mb-1">Título de la Obra</label>
+                        <input type="text" id="edit-work-title" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-rose-200" value="${work.title}">
+                    </div>
+                    <div>
+                        <label class="block font-semibold text-slate-700 mb-1">Imagen de la Obra</label>
+                        <div id="image-paste-zone" class="border-2 border-dashed border-slate-300 hover:border-rose-400 rounded-xl p-4 text-center cursor-pointer transition bg-slate-50/50 hover:bg-slate-50 relative flex flex-col items-center justify-center min-h-[120px]">
+                            <i class="fa-solid fa-cloud-arrow-up text-slate-400 text-2xl mb-1"></i>
+                            <p class="text-[11px] text-slate-500 px-2 leading-snug">Arrastra una imagen aquí, haz clic para seleccionar o <strong>presiona Ctrl+V para pegar una imagen copiada</strong></p>
+                            <input type="file" id="edit-work-file-input" class="hidden" accept="image/*">
+                            <img id="edit-work-preview-img" src="${work.img}" class="mt-2 w-full h-24 object-cover rounded-lg border border-slate-100" onerror="this.classList.add('hidden')">
+                        </div>
+                        <div class="mt-2">
+                            <label class="block font-semibold text-slate-400 text-[10px] mb-1">O escribe/pega un enlace de imagen (URL):</label>
+                            <input type="text" id="edit-work-img" class="w-full px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl text-[11px] focus:outline-none focus:ring-1 focus:ring-rose-200" value="${work.img}">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block font-semibold text-slate-700 mb-1">Descripción Corta / Concepto</label>
+                        <textarea id="edit-work-desc" rows="3" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-rose-200">${work.desc}</textarea>
+                    </div>
+                    
+                    <div class="p-3 bg-rose-50/40 rounded-2xl border border-rose-100/60">
+                        <label class="block font-bold text-slate-700 mb-1 text-xs">Melodía Generativa de la Obra</label>
+                        <p class="text-[10px] text-slate-400 mb-2">Selecciona qué instrumento sonará automáticamente al activar la melodía en esta obra.</p>
+                        <select id="edit-work-instrument" class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs text-slate-700 focus:outline-none focus:ring-1 focus:ring-rose-200">
+                            ${instrumentSelectOptions}
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block font-semibold text-slate-700 mb-1">Etiquetas (Separadas por comas)</label>
+                        <input type="text" id="edit-work-tags" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-rose-200" value="${(work.tags || []).join(', ')}">
+                    </div>
+                    <div class="pt-2 border-t border-slate-100">
+                        <label class="block font-semibold text-slate-700 mb-1">Cambiar Contraseña de Editor</label>
+                        <div class="flex gap-2">
+                            <input type="password" id="edit-pass-input" placeholder="Nueva clave de acceso" class="flex-grow px-3 py-1.5 bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-1 focus:ring-rose-200">
+                            <button type="button" onclick="changeAdminPassword()" class="px-3 py-1.5 bg-slate-200 hover:bg-slate-300 rounded-xl text-[10px] font-bold text-slate-700">Actualizar Clave</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            openEditorModal(`Editar Obra: "${work.title}"`, html);
+
+            // Inyectar botón de eliminación con validación de seguridad (sin alert/confirm)
+            const deleteBtnContainer = document.getElementById('modal-delete-btn-container');
+            deleteBtnContainer.innerHTML = `
+                <button type="button" id="confirm-delete-btn" onclick="handleArtworkDeletion(${index})" class="px-4 py-2 bg-rose-100 hover:bg-rose-200 text-rose-700 rounded-xl font-bold transition flex items-center gap-1">
+                    <i class="fa-solid fa-trash-can"></i> Eliminar Obra
+                </button>
+            `;
+
+            // Configurar cargadores de archivos
+            setupDropZone();
+        }
+
+        function addNewArtwork() {
+            if (!isEditorLoggedIn) {
+                showTemporaryMessage("Inicia sesión para poder añadir obras.", "error");
+                return;
+            }
+
+            const newWork = {
+                id: Date.now(),
+                title: "Nueva Obra de Arte",
+                desc: "Describe brevemente tu nueva creación y el concepto pastel de tu pintura aquí.",
+                img: "https://images.unsplash.com/photo-1541701494587-cb58502866ab?auto=format&fit=crop&w=800&q=80",
+                tags: ["Nueva", "Pastel"],
+                bg: "bg-pastel-pink",
+                textColor: "text-pink-700",
+                btnBg: "bg-pink-100 hover:bg-pink-200 text-pink-800",
+                instrument: "piano"
+            };
+
+            currentPortfolioData.works.push(newWork);
+            saveToStorage();
+            
+            // Ir al último elemento del carrusel e iniciar edición de inmediato
+            currentSlide = currentPortfolioData.works.length - 1;
+            renderPortfolio();
+            openWorkEditorModal(currentSlide);
+            showTemporaryMessage("¡Nueva obra añadida! Configúrala a tu gusto.", "success");
+        }
+
+        // Sistema de eliminación progresiva de obras (seguro y limpio)
+        let deleteConfirmActive = false;
+        function handleArtworkDeletion(index) {
+            const delBtn = document.getElementById('confirm-delete-btn');
+            
+            if (!deleteConfirmActive) {
+                deleteConfirmActive = true;
+                delBtn.className = "px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded-xl font-bold transition flex items-center gap-1 animate-pulse";
+                delBtn.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i> ¿De verdad deseas eliminarla?';
+                showTemporaryMessage("Haz clic de nuevo para confirmar la eliminación de la obra.", "info");
+                return;
+            }
+
+            // Realizar eliminación
+            currentPortfolioData.works.splice(index, 1);
+            saveToStorage();
+            
+            // Reajustar slider
+            currentSlide = Math.max(0, currentSlide - 1);
+            deleteConfirmActive = false;
+            
+            closeEditorModal();
+            renderPortfolio();
+            showTemporaryMessage("La obra de arte ha sido retirada exitosamente de la galería.", "success");
+        }
+
+        function setupDropZone() {
+            setTimeout(() => {
+                const zone = document.getElementById('image-paste-zone');
+                const fileInput = document.getElementById('edit-work-file-input');
+                const preview = document.getElementById('edit-work-preview-img');
+                const urlInput = document.getElementById('edit-work-img');
+
+                if (zone && fileInput) {
+                    zone.addEventListener('click', (e) => {
+                        if (e.target !== preview) {
+                            fileInput.click();
+                        }
+                    });
+
+                    zone.addEventListener('dragover', (e) => {
+                        e.preventDefault();
+                        zone.classList.add('border-rose-400', 'bg-rose-50');
+                    });
+
+                    zone.addEventListener('dragleave', () => {
+                        zone.classList.remove('border-rose-400', 'bg-rose-50');
+                    });
+
+                    zone.addEventListener('drop', (e) => {
+                        e.preventDefault();
+                        zone.classList.remove('border-rose-400', 'bg-rose-50');
+                        if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+                            showTemporaryMessage("Procesando imagen...", "info");
+                            handleImageFile(e.dataTransfer.files[0], (base64) => {
+                                urlInput.value = base64;
+                                preview.src = base64;
+                                preview.classList.remove('hidden');
+                                showTemporaryMessage("¡Imagen cargada!", "success");
+                            });
+                        }
+                    });
+
+                    fileInput.addEventListener('change', (e) => {
+                        if (e.target.files && e.target.files[0]) {
+                            showTemporaryMessage("Procesando imagen...", "info");
+                            handleImageFile(e.target.files[0], (base64) => {
+                                urlInput.value = base64;
+                                preview.src = base64;
+                                preview.classList.remove('hidden');
+                                showTemporaryMessage("¡Imagen seleccionada correctamente!", "success");
+                            });
+                        }
+                    });
+                }
+            }, 100);
+        }
+
+        function changeAdminPassword() {
+            const newPass = document.getElementById('edit-pass-input').value.trim();
+            if (!newPass) {
+                showTemporaryMessage("Por favor ingresa una clave válida", "error");
+                return;
+            }
+            editorPassword = newPass;
+            localStorage.setItem("emily_portfolio_password", newPass);
+            showTemporaryMessage("¡Contraseña de editor cambiada con éxito!", "success");
+            document.getElementById('edit-pass-input').value = '';
+        }
+
+        function saveEditorData() {
+            // Reiniciar estado de confirmación de borrado
+            deleteConfirmActive = false;
+
+            if (activeEditType === 'student') {
+                const name = document.getElementById('edit-student-input').value.trim();
+                const course = document.getElementById('edit-course-input').value.trim();
+                if (name && course) {
+                    currentPortfolioData.studentName = name;
+                    currentPortfolioData.courseName = course;
+                }
+            } else if (activeEditType === 'welcomeTitle') {
+                const title = document.getElementById('edit-title-input').value.trim();
+                if (title) currentPortfolioData.welcomeTitle = title;
+            } else if (activeEditType === 'welcomeTexts') {
+                const header = document.getElementById('edit-welcome-h-input').value.trim();
+                const body = document.getElementById('edit-welcome-b-input').value.trim();
+                const enjoy = document.getElementById('edit-welcome-e-input').value.trim();
+                
+                if (header) currentPortfolioData.welcomeHeader = header;
+                if (body) currentPortfolioData.welcomeBody = body;
+                if (enjoy) currentPortfolioData.welcomeEnjoy = enjoy;
+            } else if (activeEditType === 'work') {
+                const title = document.getElementById('edit-work-title').value.trim();
+                const img = document.getElementById('edit-work-img').value.trim();
+                const desc = document.getElementById('edit-work-desc').value.trim();
+                const tagsStr = document.getElementById('edit-work-tags').value.trim();
+                const instrument = document.getElementById('edit-work-instrument').value;
+
+                if (title && img && desc && activeWorkIndex !== null) {
+                    const tags = tagsStr ? tagsStr.split(',').map(t => t.trim()).filter(t => t !== '') : [];
+                    
+                    // Configurar colores pastel y botones de forma automática según colores en etiquetas
+                    let selectedBg = "bg-pastel-blue";
+                    let selectedText = "text-sky-700";
+                    let selectedBtn = "bg-sky-100 hover:bg-sky-200 text-sky-800";
+
+                    const combinedText = (title + ' ' + tagsStr).toLowerCase();
+                    if (combinedText.includes('amarillo') || combinedText.includes('oro')) {
+                        selectedBg = "bg-pastel-yellow";
+                        selectedText = "text-amber-700";
+                        selectedBtn = "bg-amber-100 hover:bg-amber-200 text-amber-800";
+                    } else if (combinedText.includes('rosa') || combinedText.includes('orquídea')) {
+                        selectedBg = "bg-pastel-pink";
+                        selectedText = "text-pink-700";
+                        selectedBtn = "bg-pink-100 hover:bg-pink-200 text-pink-800";
+                    } else if (combinedText.includes('rojo') || combinedText.includes('cálido')) {
+                        selectedBg = "bg-pastel-red";
+                        selectedText = "text-red-700";
+                        selectedBtn = "bg-rose-100 hover:bg-rose-200 text-rose-800";
+                    } else if (combinedText.includes('blanco') || combinedText.includes('claro')) {
+                        selectedBg = "bg-slate-100";
+                        selectedText = "text-slate-700";
+                        selectedBtn = "bg-slate-100 hover:bg-slate-200 text-slate-800";
+                    }
+
+                    currentPortfolioData.works[activeWorkIndex].title = title;
+                    currentPortfolioData.works[activeWorkIndex].img = img;
+                    currentPortfolioData.works[activeWorkIndex].desc = desc;
+                    currentPortfolioData.works[activeWorkIndex].tags = tags;
+                    currentPortfolioData.works[activeWorkIndex].bg = selectedBg;
+                    currentPortfolioData.works[activeWorkIndex].textColor = selectedText;
+                    currentPortfolioData.works[activeWorkIndex].btnBg = selectedBtn;
+                    currentPortfolioData.works[activeWorkIndex].instrument = instrument;
+                }
+            }
+
+            saveToStorage();
+            renderPortfolio();
+            closeEditorModal();
+            showTemporaryMessage("Los cambios han sido guardados con éxito.", "success");
+        }
+    </script>
+
+    <script>
+        function openLightbox(workId, imgUrl, title, description, instrument) {
+            const lightbox = document.getElementById('lightbox');
+            const lightboxImg = document.getElementById('lightbox-img');
+            const lightboxTitle = document.getElementById('lightbox-title');
+            const lightboxDesc = document.getElementById('lightbox-desc');
+            const lightboxCard = document.getElementById('lightbox-card');
+            const lightboxPlayBtn = document.getElementById('lightbox-play-btn');
+
+            lightboxImg.src = imgUrl;
+            lightboxTitle.textContent = title;
+            lightboxDesc.textContent = description;
+
+            // Inyectar datos en el botón de reproducción
+            lightboxPlayBtn.setAttribute('data-work-id', workId);
+            lightboxPlayBtn.setAttribute('data-instrument', instrument);
+
+            lightbox.classList.remove('opacity-0', 'pointer-events-none');
+            setTimeout(() => {
+                lightboxCard.classList.remove('scale-95');
+                lightboxCard.classList.add('scale-100');
+            }, 50);
+
+            updateAudioButtonsUI();
+        }
+
+        function closeLightbox() {
+            const lightbox = document.getElementById('lightbox');
+            const lightboxCard = document.getElementById('lightbox-card');
+            stopAllMelodies();
+
+            lightboxCard.classList.remove('scale-100');
+            lightboxCard.classList.add('scale-95');
+            setTimeout(() => {
+                lightbox.classList.add('opacity-0', 'pointer-events-none');
+            }, 150);
+        }
+    </script>
+
+    <!-- Inicialización del Portafolio -->
+    <script>
+        window.onload = function() {
+            initData();
+        }
+    </script>
+</body>
+</html>
